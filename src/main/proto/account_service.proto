@@ -1,0 +1,42 @@
+syntax = "proto3";
+package account;
+option java_multiple_files = true;
+option java_package = "com.example.account.grpc";
+option java_outer_classname = "AccountServiceProto";
+
+service AccountService {
+  rpc ProcessPayment(PaymentRequest) returns (PaymentResponse);
+  rpc GetTransaction(TransactionRequest) returns (TransactionResponse);
+}
+
+message PaymentRequest {
+  string payment_id = 1;
+  string from_account = 2;
+  string to_account = 3;
+  // Amount in paise
+  int64 amount = 4;
+  string currency = 5;
+}
+
+message PaymentResponse {
+  string transaction_id = 1;
+  TransactionStatus status = 2;
+  string message = 3;
+}
+
+message TransactionRequest {
+  string transaction_id = 1;
+}
+
+message TransactionResponse {
+  string transaction_id = 1;
+  TransactionStatus status = 2;
+  string message = 3;
+}
+
+enum TransactionStatus {
+  TRANSACTION_STATUS_UNSPECIFIED = 0;
+  PROCESSING = 1;
+  SUCCESS = 2;
+  FAILED = 3;
+}

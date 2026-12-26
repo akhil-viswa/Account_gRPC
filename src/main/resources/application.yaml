@@ -1,0 +1,15 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: account-service
+  main:
+    keep-alive: true
+  grpc:
+    server:
+      port: 9091
+      reflection:
+        enabled: true
+      shutdown:
+        grace-period: 30s
